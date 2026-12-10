@@ -15,7 +15,7 @@ import java.security.GeneralSecurityException;
 public final class RequestSettings {
 
     /** URL Worker lalai (tanpa /chat). Dipakai jika URL belum diisi; boleh diubah dalam skrin tetapan. */
-    public static final String DEFAULT_URL = "https://geminifm.geminifmr.workers.dev";
+    public static final String DEFAULT_URL = "https://api.geminifm.my.id";
 
     public static final int DEFAULT_NOW_GAP_SEC = 120;
     public static final int MIN_NOW_GAP_SEC = 30;
