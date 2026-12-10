@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GEMINIFM DJ STUDIO</string>
+
+    <!-- Header dan Fasa 1 -->
+    <string name="header_title">GEMINIFM</string>
+    <string name="section_status">Status siaran</string>
+    <string name="label_bitrate">Upload bitrate</string>
+    <string name="label_listeners">Pendengar</string>
+    <string name="label_duration">Tempoh siaran</string>
+    <string name="start_live">START LIVE</string>
+    <string name="label_mic_volume">Volume mikrofon</string>
+    <string name="label_music_volume">Volume muzik</string>
+    <string name="value_unknown">—</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="listeners_format">%1$d</string>
+
+    <!-- Dashboard: now playing dan navigasi -->
+    <string name="no_track">Tiada lagu dimainkan</string>
+    <string name="time_empty">00:00 / 00:00</string>
+    <string name="time_zero">00:00</string>
+
+    <!-- Butang umum -->
+    <string name="btn_play">Main</string>
+    <string name="btn_pause">Jeda</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_prev">Previous</string>
+    <string name="btn_add">Tambah</string>
+    <string name="btn_remove">Buang</string>
+    <string name="btn_back">Kembali</string>
+    <string name="btn_sort_az">A-Z</string>
+    <string name="btn_sort_za">Z-A</string>
+    <string name="btn_play_all">Mainkan Semua</string>
+
+    <!-- Library -->
+    <string name="library_title">Music Library</string>
+    <string name="search_hint">Cari lagu, artis atau album</string>
+    <string name="track_count_format">%1$d lagu</string>
+    <string name="empty_search">Tiada lagu sepadan dengan carian.</string>
+    <string name="grant_permission">Beri Permission</string>
+    <string name="unknown_title">Tajuk tidak diketahui</string>
+    <string name="unknown_artist">Artis tidak diketahui</string>
+    <string name="size_mb_format">%1$.1f MB</string>
+
+    <!-- Playlist -->
+    <string name="playlist_title">My Playlist</string>
+    <string name="playlist_empty">Playlist kosong. Tambah lagu dari Music Library.</string>
+    <string name="playlist_add">+ My Playlist</string>
+    <string name="playlist_remove">− My Playlist</string>
+    <string name="toast_added">Ditambah ke My Playlist</string>
+    <string name="toast_removed">Dibuang daripada My Playlist</string>
+
+    <!-- Player -->
+    <string name="player_title">Player</string>
+    <string name="empty_player">Pilih lagu dari Music Library atau My Playlist untuk mula.</string>
+    <string name="track_position_format">Lagu %1$d / %2$d</string>
+    <string name="repeat_off">Repeat: OFF</string>
+    <string name="repeat_one">Repeat: 1</string>
+    <string name="repeat_all">Repeat: ALL</string>
+    <string name="shuffle_on">Shuffle: ON</string>
+    <string name="shuffle_off">Shuffle: OFF</string>
+    <string name="state_idle">Tidak aktif</string>
+    <string name="state_preparing">Menyediakan</string>
+    <string name="state_playing">Dimainkan</string>
+    <string name="state_paused">Dijeda</string>
+    <string name="state_stopped">Dihentikan</string>
+    <string name="track_failed">Tidak boleh dimainkan: %1$s</string>
+
+    <!-- Notifikasi -->
+    <string name="notif_channel_name">Kawalan Muzik</string>
+    <string name="notif_idle_title">GEMINIFM DJ STUDIO</string>
+    <!-- Fasa 3: DJ Mixer -->
+    <string name="state_disconnected">Servis belum bersambung</string>
+    <string name="engine_running">Berjalan (monitor tempatan)</string>
+    <string name="engine_stopped">Dihentikan</string>
+    <string name="btn_start_engine">Start Audio Engine</string>
+    <string name="btn_stop_engine">Stop Audio Engine</string>
+    <string name="btn_mute">Mute</string>
+    <string name="btn_unmute">Unmute</string>
+    <string name="btn_mic_on">MIC: ON</string>
+    <string name="btn_mic_off">MIC: OFF</string>
+    <string name="btn_continue">Teruskan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="mixer_title">DJ Mixer</string>
+    <string name="label_engine">Audio Engine</string>
+    <string name="music_channel">MUSIC CHANNEL</string>
+    <string name="mic_channel">MICROPHONE CHANNEL</string>
+    <string name="master_channel">MASTER OUTPUT</string>
+    <string name="label_music_level">Tahap muzik</string>
+    <string name="label_mic_level">Tahap mikrofon</string>
+    <string name="label_master_volume">Master Volume</string>
+    <string name="label_output_level">Output Level</string>
+    <string name="mic_status_on">Mikrofon aktif (menangkap suara)</string>
+    <string name="mic_status_off">Mikrofon tidak aktif</string>
+    <string name="mic_permission_needed">Permission mikrofon diperlukan untuk mencampurkan suara anda dengan muzik. Audio diproses dalam peranti sahaja dan tidak disimpan.</string>
+    <string name="mic_rationale_title">Gunakan mikrofon?</string>
+    <string name="mic_rationale_message">Aplikasi perlu akses mikrofon untuk mencampurkan suara DJ dengan muzik dalam mixer. Audio tidak disimpan dan tidak dihantar ke mana-mana.</string>
+    <string name="mixer_engine_needed">Mula Audio Engine dahulu</string>
+    <!-- Pembetulan Fasa 5: halaman pelayan dan LIVE -->
+    <string name="server_config_title">Konfigurasi Pelayan</string>
+    <string name="btn_add_server">Tambah Pelayan</string>
+    <string name="server_empty">Tiada pelayan disimpan. Tekan Tambah Pelayan.</string>
+    <string name="server_set_active">Pelayan aktif dikemas kini</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_test_connection">Test Connection (tanpa source)</string>
+    <string name="action_test_source">Test Source (source sebenar)</string>
+    <string name="action_delete">Padam</string>
+    <string name="test_title_reachability">Test Connection</string>
+    <string name="test_title_source">Test Source</string>
+    <string name="test_source_warning">Ujian ini membuat sambungan source sebenar dan menutupnya semula tanpa menghantar audio. Jika mount sedang digunakan, pelayan menolak dan siaran sedia ada tidak terjejas. Teruskan?</string>
+    <string name="confirm_delete">Padam pelayan ini? Tindakan tidak boleh dibatalkan.</string>
+    <string name="btn_delete">Padam</string>
+    <string name="btn_ok">OK</string>
+    <string name="server_deleted">Pelayan dipadam</string>
+    <string name="server_edit_title">Konfigurasi Pelayan</string>
+    <string name="label_server_name">Nama pelayan</string>
+    <string name="label_server_type">Jenis server</string>
+    <string name="type_shoutcast">SHOUTcast v2</string>
+    <string name="type_icecast">Icecast</string>
+    <string name="label_host">Host / IP</string>
+    <string name="label_port">Port</string>
+    <string name="label_tls">Guna TLS (jika pelayan menyokong)</string>
+    <string name="label_mount">Mount point (Icecast, contoh /live)</string>
+    <string name="label_stream_id">Stream ID (SHOUTcast, 0 jika tiada)</string>
+    <string name="label_username">Username source</string>
+    <string name="label_password">Password source</string>
+    <string name="label_station">Nama stesen</string>
+    <string name="btn_save">Simpan</string>
+    <string name="invalid_number">Port, Stream ID dan bitrate mesti nombor</string>
+    <string name="saved_ok">Konfigurasi disimpan</string>
+    <string name="live_title">Siaran LIVE</string>
+    <string name="live_no_server">Tiada pelayan aktif. Pilih atau tambah pelayan dahulu.</string>
+    <string name="btn_configure_server">Konfigurasi Pelayan</string>
+    <string name="btn_stop_live">STOP LIVE</string>
+    <string name="btn_reconnect">Reconnect</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="label_server_active">Pelayan aktif</string>
+    <string name="label_upload">Upload bitrate</string>
+    <string name="label_data_sent">Data dihantar</string>
+    <string name="label_reconnects">Percubaan semula</string>
+    <string name="label_buffer">Buffer</string>
+    <string name="label_dropped">Dibuang</string>
+    <string name="buffer_format">%1$d / %2$d paket, underrun %3$d</string>
+    <string name="dropped_format">%1$d paket, %2$d sampel PCM</string>
+    <string name="encoder_format">AAC-LC ADTS, %1$d Hz, %2$s, %3$d kbps</string>
+    <string name="channel_stereo">stereo</string>
+    <string name="channel_mono">mono</string>
+    <string name="live_start_hint">Siaran menghantar campuran Master mixer (lagu dan mikrofon). Lagu dari Library dimulakan automatik bersama siaran.</string>
+
+    <!-- Fasa 6: notifikasi LIVE dan dashboard -->
+    <string name="notif_live_channel_name">Siaran LIVE</string>
+    <string name="notif_live_default_station">GEMINIFM</string>
+    <string name="btn_pause_music">Jeda muzik</string>
+    <string name="btn_resume_music">Sambung muzik</string>
+    <string name="test_file_not_radio">UJIAN FAIL (bukan radio)</string>
+    <string name="no_active_server">Tiada pelayan aktif</string>
+    <string name="mic_off_stream_stopped">Mikrofon dimatikan kerana siaran berhenti.</string>
+    <string name="mic_off_permission_revoked">Mikrofon dimatikan kerana izin ditarik balik.</string>
+
+    <!-- Fasa 6: DJ Mixer live -->
+    <string name="engine_start_failed">Audio engine tidak dapat dimulakan</string>
+    <string name="section_broadcast">Siaran</string>
+    <string name="btn_go_live">GO LIVE</string>
+    <string name="btn_repeat_on">Ulang semua: HIDUP</string>
+    <string name="btn_repeat_off">Ulang semua: MATI</string>
+    <string name="live_music_none">Tiada lagu dimuatkan</string>
+    <string name="section_now_on_air">Sedang disiarkan</string>
+    <string name="live_without_music">Tiada lagu dipilih. Siaran bermula tanpa muzik; pilih lagu di Library lalu tekan Main.</string>
+
+    <!-- Notifikasi -->
+    <string name="btn_enable_notifications">Aktifkan notifikasi siaran</string>
+    <string name="notif_alert_channel_name">Amaran siaran</string>
+    <string name="notif_alert_title">Siaran terhenti</string>
+    <string name="notif_permission_needed">Aktifkan notifikasi supaya kawalan siaran dan amaran dipaparkan semasa skrin dikunci.</string>
+    <string name="btn_pick_songs">Pilih lagu dari Library</string>
+
+    <!-- Mikrofon dan monitor -->
+    <string name="btn_gate_on">Noise gate: HIDUP</string>
+    <string name="btn_gate_off">Noise gate: MATI</string>
+    <string name="btn_monitor_on">Monitor: HIDUP</string>
+    <string name="btn_monitor_off">Monitor: MATI</string>
+    <string name="monitor_auto_note">Monitor dimatikan automatik kerana mikrofon hidup tanpa fon telinga (elak gema dan bising). Siaran tidak terjejas. Pasang fon telinga untuk mendengar campuran.</string>
+
+    <!-- Library manual, folder dan pemilih lagu -->
+    <string name="lib_info">Library manual: hanya lagu yang anda tambah akan muncul. Nota suara WhatsApp dan fail lain tidak dimasukkan secara automatik.</string>
+    <string name="lib_folder_all">Semua</string>
+    <string name="lib_folder_none">Tanpa folder</string>
+    <string name="lib_folder_new">+ Folder</string>
+    <string name="lib_chip_format">%1$s (%2$d)</string>
+    <string name="lib_add_songs">Tambah lagu</string>
+    <string name="lib_add_songs_to">Tambah lagu ke %1$s</string>
+    <string name="lib_manage_folder">Urus folder</string>
+    <string name="lib_empty_library">Library kosong. Tekan Tambah lagu untuk memilih fail audio dari peranti.</string>
+    <string name="lib_empty_folder">Folder ini kosong. Tekan Tambah lagu untuk memasukkan lagu.</string>
+    <string name="lib_dialog_new_folder">Folder baharu</string>
+    <string name="lib_dialog_rename_folder">Tukar nama folder</string>
+    <string name="lib_hint_folder_name">Nama folder</string>
+    <string name="lib_btn_create">Cipta</string>
+    <string name="lib_btn_save">Simpan</string>
+    <string name="lib_btn_cancel">Batal</string>
+    <string name="lib_btn_delete">Padam</string>
+    <string name="lib_btn_suggested">Folder cadangan</string>
+    <string name="lib_menu_rename">Tukar nama folder</string>
+    <string name="lib_menu_delete">Padam folder</string>
+    <string name="lib_confirm_delete">Padam folder "%1$s"? Lagu di dalamnya kekal dalam library (Tanpa folder). Fail audio tidak dipadam.</string>
+    <string name="lib_toast_added">%1$d lagu ditambah</string>
+    <string name="lib_toast_added_skipped">%1$d lagu ditambah, %2$d sudah ada atau dilangkau</string>
+    <string name="lib_toast_none_added">Tiada lagu baharu ditambah (sudah ada atau bukan fail audio)</string>
+    <string name="lib_toast_not_persisted">%1$d fail mungkin tidak boleh dimain selepas aplikasi dibuka semula; pilih dari storan telefon.</string>
+    <string name="lib_toast_folder_created">Folder "%1$s" dicipta</string>
+    <string name="lib_toast_suggested">%1$d folder cadangan ditambah</string>
+    <string name="lib_toast_folder_renamed">Nama folder ditukar</string>
+    <string name="lib_toast_folder_deleted">Folder dipadam</string>
+    <string name="lib_toast_moved">Lagu dipindahkan</string>
+    <string name="lib_toast_removed">Lagu dibuang dari library</string>
+    <string name="lib_menu_add_playlist">Tambah ke playlist…</string>
+    <string name="lib_menu_move">Pindah ke folder</string>
+    <string name="lib_menu_remove">Buang dari library (fail tidak dipadam)</string>
+    <string name="lib_title_move">Pindah ke folder</string>
+    <string name="lib_importing">Membaca maklumat lagu...</string>
+    <string name="lib_picker_title">Pilih lagu (request)</string>
+    <string name="lib_picker_hint">Cari lagu</string>
+    <string name="lib_picker_note">Ketuk lagu untuk main sekarang. Butang Seterusnya memasukkannya selepas lagu semasa.</string>
+    <string name="lib_picker_empty">Tiada lagu. Tambah lagu di Music Library.</string>
+    <string name="lib_btn_next">Seterusnya</string>
+    <string name="lib_toast_next">Seterusnya: %1$s</string>
+
+    <!-- Tab, halaman baharu -->
+    <string name="tab_home">Beranda</string>
+    <string name="tab_mixer">Mixer</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_playlist">Playlist</string>
+    <string name="tab_server">Pelayan</string>
+    <string name="seg_music">Muzik</string>
+    <string name="seg_request">Request</string>
+    <string name="seg_mic">Mikrofon</string>
+    <string name="seg_master">Master</string>
+    <string name="sub_home">DJ STUDIO V1.0</string>
+    <string name="sub_mixer">Campur lagu dan suara, kemudian siarkan</string>
+    <string name="sub_library">Lagu dan folder anda</string>
+    <string name="sub_playlist">Senarai main anda</string>
+    <string name="sub_server">Destinasi siaran</string>
+    <string name="home_hero_title">Status siaran</string>
+    <string name="home_cta_start">START LIVE</string>
+    <string name="home_cta_stop">STOP LIVE</string>
+    <string name="home_details">Butiran siaran</string>
+    <string name="home_tile_server">Pelayan</string>
+    <string name="home_tile_station">Stesen</string>
+    <string name="home_tile_library">Library</string>
+    <string name="home_tile_playlist">Playlist</string>
+    <string name="home_now_playing">Sedang dimainkan</string>
+    <string name="home_open_player">Buka pemain</string>
+    <string name="home_listeners_format">%1$d pendengar</string>
+    <string name="label_admin_password">Password admin (pilihan)</string>
+    <string name="admin_password_hint">Hanya untuk mengemas kini tajuk lagu pada SHOUTcast v2 (stream ID lebih daripada 0). Dihantar melalui pengepala, bukan URL. Kosongkan jika tidak mahu.</string>
+
+    <!-- AutoDJ -->
+    <string name="autodj_title">AutoDJ</string>
+    <string name="autodj_hint">Siaran 24 jam tanpa henti. Sumber: playlist AutoDJ (tab Playlist) jika ada lagu, jika tiada folder yang dipilih di atas. Apabila senarai habis, ia dikocok semula dan lagu baharu dalam playlist turut dimasukkan. Folder Lagu Promo ialah jingle.</string>
+    <string name="autodj_start">Mulakan AutoDJ: %1$s</string>
+    <string name="autodj_shuffle_on">Kocok: HIDUP</string>
+    <string name="autodj_shuffle_off">Kocok: MATI</string>
+    <string name="autodj_jingle_off">Jingle: MATI</string>
+    <string name="autodj_jingle_every">Jingle setiap %1$d lagu</string>
+    <string name="autodj_no_songs">Tiada lagu dalam pilihan ini untuk AutoDJ</string>
+    <string name="autodj_no_jingle_folder">Folder Lagu Promo tiada atau kosong, jingle tidak digunakan</string>
+    <string name="autodj_started">AutoDJ bermula: %1$d item dirancang</string>
+    <string name="autodj_stop">Hentikan AutoDJ</string>
+    <string name="autodj_running">AutoDJ sedang berjalan</string>
+    <string name="autodj_source_playlist">Playlist AutoDJ (%1$d lagu)</string>
+
+    <string name="playlist_choose">Tambah ke playlist</string>
+    <string name="playlist_new">+ Playlist</string>
+    <string name="playlist_new_title">Playlist baharu</string>
+    <string name="playlist_rename_title">Namakan semula playlist</string>
+    <string name="playlist_name_hint">Nama playlist (contoh Dusun)</string>
+    <string name="playlist_manage">Urus</string>
+    <string name="playlist_manage_rename">Namakan semula</string>
+    <string name="playlist_manage_delete">Padam playlist</string>
+    <string name="playlist_manage_clear">Kosongkan playlist</string>
+    <string name="playlist_confirm_delete">Padam playlist \"%1$s\" dan semua senarai lagunya? Lagu dalam Library tidak terjejas.</string>
+    <string name="playlist_confirm_clear">Kosongkan semua lagu dalam \"%1$s\"?</string>
+    <string name="playlist_confirm_yes">Ya</string>
+    <string name="playlist_shuffle">Kocok &amp; Main</string>
+    <string name="playlist_add_folder">+ Folder</string>
+    <string name="playlist_add_folder_title">Tambah semua lagu daripada folder</string>
+    <string name="playlist_hint_autodj">Playlist AutoDJ: lagu di sini dimainkan automatik 24 jam melalui tab Mixer, bahagian AutoDJ. Tambah lagu pada bila-bila masa, ia dimasukkan pada pusingan seterusnya.</string>
+    <string name="playlist_hint_manual">Playlist ini untuk DJ manual. Ketuk lagu untuk main; tekan lama untuk susun semula, pindah atau salin ke playlist lain.</string>
+    <string name="playlist_item_up">Naik</string>
+    <string name="playlist_item_down">Turun</string>
+    <string name="playlist_item_move">Pindah ke playlist…</string>
+    <string name="playlist_item_copy">Salin ke playlist…</string>
+    <string name="playlist_item_remove">Buang daripada playlist</string>
+    <string name="playlist_toast_created">Playlist dibuat</string>
+    <string name="playlist_toast_deleted">Playlist dipadam</string>
+    <string name="playlist_toast_cleared">Playlist dikosongkan</string>
+    <string name="playlist_toast_transferred">Lagu dipindah/disalin</string>
+    <string name="playlist_toast_added_to">Ditambah ke %1$s</string>
+    <string name="playlist_toast_exists">Lagu sudah ada dalam %1$s</string>
+    <string name="playlist_toast_folder_added">%1$d lagu ditambah</string>
+    <string name="playlist_toast_folder_none">Tiada lagu baharu untuk ditambah</string>
+    <string name="label_takeover">Mod DJ: ambil alih daripada AutoDJ</string>
+    <string name="takeover_hint">Hanya SHOUTcast, memerlukan password admin (pengguna admin). Apabila Start Live dan sudah ada sumber lain di pelayan, sumber itu diputuskan dahulu. AutoDJ mengalah dan menyambung semula sendiri selepas anda Stop Live. Jangan aktifkan pada profil AutoDJ. Jika dua DJ Start Live serentak, seorang akan memutuskan yang lain.</string>
+    <string name="default_server_name">GEMINIFM</string>
+    <string name="default_server_host" translatable="false">151.244.239.228</string>
+    <string name="default_server_port" translatable="false">8002</string>
+
+    <!-- URL fail version.json (HTTPS) untuk semakan versi di skrin pembuka. Kosong = tiada semakan. -->
+    <string name="version_check_url" translatable="false"></string>
+    <string name="splash_tagline">DJ STUDIO</string>
+    <string name="splash_checking">Menyemak versi…</string>
+    <string name="splash_loading">Memuatkan…</string>
+    <string name="splash_version">Versi %1$s</string>
+    <string name="splash_update_title">Kemas kini tersedia</string>
+    <string name="splash_update_message">Versi %1$s tersedia (anda guna %2$s).</string>
+    <string name="splash_update_now">Kemas kini</string>
+    <string name="splash_update_later">Kemudian</string>
+    <string name="splash_update_required">Versi ini sudah tidak disokong. Sila kemas kini untuk terus menggunakan app.</string>
+    <string name="autodj_crossfade_off">Crossfade: MATI</string>
+    <string name="autodj_crossfade_on">Crossfade: %1$d saat</string>
+    <string name="autodj_battery_restricted">Bateri: had (ketuk)</string>
+    <string name="autodj_battery_ok">Bateri: tiada had</string>
+    <string name="autodj_resume_channel">Sambung semula AutoDJ</string>
+    <string name="autodj_resume_title">AutoDJ terhenti</string>
+    <string name="autodj_resume_text">Ketuk untuk sambung semula AutoDJ dan siaran.</string>
+    <string name="splash_resume_countdown">Menyambung semula AutoDJ dalam %1$d saat…</string>
+    <string name="splash_resume_cancel">Batal</string>
+
+    <!-- Request pendengar (AutoDJ separa-automatik) -->
+    <string name="autodj_requests_on">Request pendengar: HIDUP</string>
+    <string name="autodj_requests_off">Request pendengar: MATI</string>
+    <string name="req_title">Request pendengar</string>
+    <string name="req_intro">Pendengar app GeMiniFm boleh meminta lagu atau menukar lagu melalui AI Assistant. AutoDJ hanya memainkan lagu yang ada dalam senarai AutoDJ anda (playlist AutoDJ, atau folder yang dipilih). Lagu di luar senarai tidak boleh direquest.</string>
+    <string name="req_enable">Terima request pendengar</string>
+    <string name="req_label_url">URL Worker</string>
+    <string name="req_url_hint">https://nama-anda.workers.dev</string>
+    <string name="req_label_token">Token DJ</string>
+    <string name="req_token_hint">Token yang sama dengan DJ_TOKEN pada Worker</string>
+    <string name="req_token_saved">Token sudah disimpan. Biarkan kosong untuk mengekalkannya.</string>
+    <string name="req_allow_now">Benarkan pendengar tukar lagu serta-merta</string>
+    <string name="req_allow_now_hint">Jika dimatikan, semua request dimainkan selepas lagu semasa tamat.</string>
+    <string name="req_label_gap">Jarak minimum antara tukar serta-merta (saat)</string>
+    <string name="req_status_title">Status</string>
+    <string name="req_btn_test">Uji sambungan</string>
+    <string name="req_testing">Menguji sambungan…</string>
+    <string name="req_test_ok">Sambungan berjaya. URL dan token betul.</string>
+    <string name="req_test_need_fields">Isi URL Worker (https) dan token DJ dahulu</string>
+    <string name="req_saved">Tetapan request disimpan</string>
+    <string name="req_dj_title">Akaun DJ GeMiniFm (ON AIR)</string>
+    <string name="req_dj_help">Log masuk dengan akaun GeMiniFm yang dilantik sebagai DJ. Apabila anda menyiar, web memaparkan \"DJ anda ON AIR\" dan profil anda LIVE.</string>
+    <string name="req_dj_email">E-mel akaun</string>
+    <string name="req_dj_pass">Kata laluan</string>
+    <string name="req_dj_login">Log masuk DJ</string>
+    <string name="req_dj_logout">Log keluar DJ</string>
+    <string name="req_dj_in">Log masuk sebagai DJ %1$s</string>
+    <string name="req_dj_none">Belum log masuk. Tanpa log masuk, siaran dipaparkan sebagai AutoDJ.</string>
+    <string name="req_dj_need">Isi e-mel dan kata laluan, serta URL Worker.</string>
+    <string name="req_label_blocked">Lagu / perkataan dilarang (pisah dengan koma)</string>
+    <string name="req_blocked_hint">contoh: raya, remix, nama artis</string>
+    <string name="req_blocked_note">Lagu yang tajuk, artis atau kategorinya mengandungi perkataan ini tidak boleh direquest.</string>
+    <string name="req_label_daily">Had request sehari bagi seorang pendengar (0 = tiada had)</string>
+    <string name="req_btn_history">Sejarah request</string>
+    <string name="req_notif_channel">Request pendengar</string>
+    <string name="req_notif_ok">Request diterima</string>
+    <string name="req_notif_no">Request ditolak</string>
+    <string name="req_hist_title">Sejarah request</string>
+    <string name="req_hist_refresh">Muat semula</string>
+    <string name="req_hist_loading">Memuatkan…</string>
+    <string name="req_hist_empty">Belum ada request.</string>
+    <string name="req_hist_who">pendengar …%1$s</string>
+    <string name="req_hist_now">serta-merta</string>
+    <string name="req_hist_done">Diterima</string>
+    <string name="req_hist_rejected">Ditolak</string>
+    <string name="req_hist_expired">Tamat tempoh</string>
+    <string name="req_hist_pending">Menunggu</string>
+</resources>

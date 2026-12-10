@@ -1,0 +1,2 @@
+package android.media; public class AudioRecord{ public static final int STATE_INITIALIZED=1;
+ public static int getMinBufferSize(int r,int c,int e){return 1;} public AudioRecord(int s,int r,int c,int e,int b){} public int getState(){return 1;} public void startRecording(){} public void stop(){} public void release(){} public int read(short[] d,int o,int n){return n;} public int getAudioSessionId(){return 1;} }

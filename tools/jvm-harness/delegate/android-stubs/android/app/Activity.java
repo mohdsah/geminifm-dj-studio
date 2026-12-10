@@ -1,0 +1,4 @@
+package android.app; import android.content.Context;
+public class Activity extends Context { public android.view.Window getWindow(){return null;}
+ public <T extends android.view.View> T findViewById(int id){return null;} public void startActivity(android.content.Intent i){} public void finish(){} public android.content.Intent getIntent(){return null;} public void overridePendingTransition(int a,int b){} public void runOnUiThread(Runnable r){} public boolean isFinishing(){return false;}
+ protected void onCreate(android.os.Bundle b){} protected void onStart(){} protected void onStop(){} protected void onResume(){} protected void onDestroy(){} public void setContentView(int id){} }

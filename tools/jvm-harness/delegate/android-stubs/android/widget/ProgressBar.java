@@ -1,0 +1,1 @@
+package android.widget; public class ProgressBar extends android.view.View{ public void setProgress(int p){} public int getProgress(){return 0;} public void setMax(int m){} public int getMax(){return 0;} }

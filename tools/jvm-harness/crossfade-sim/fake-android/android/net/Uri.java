@@ -1,0 +1,1 @@
+package android.net; public class Uri { final String s; Uri(String s){this.s=s;} public static Uri parse(String s){return new Uri(s);} @Override public String toString(){return s;} @Override public boolean equals(Object o){return o instanceof Uri && ((Uri)o).s.equals(s);} @Override public int hashCode(){return s.hashCode();} }

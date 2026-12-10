@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/server_edit_title"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Bahagian sepunya: jenis, nama, sambungan -->
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_server_name" />
+            <EditText android:id="@+id/edit_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" android:textColor="@color/white" />
+
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_server_type" />
+            <RadioGroup android:id="@+id/edit_type_group" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <RadioButton android:id="@+id/edit_type_shoutcast" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:buttonTint="@color/purple" android:text="@string/type_shoutcast" android:textColor="@color/white" />
+                <RadioButton android:id="@+id/edit_type_icecast" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:buttonTint="@color/purple" android:text="@string/type_icecast" android:textColor="@color/white" />
+            </RadioGroup>
+
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_host" />
+            <EditText android:id="@+id/edit_host" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" android:maxLines="1" android:textColor="@color/white" />
+
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_port" />
+            <EditText android:id="@+id/edit_port" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLines="1" android:textColor="@color/white" />
+
+            <CheckBox android:id="@+id/check_tls" android:layout_width="match_parent" android:layout_height="wrap_content" android:buttonTint="@color/purple" android:text="@string/label_tls" android:textColor="@color/white" />
+
+            <!-- Bahagian SHOUTcast sahaja -->
+            <LinearLayout
+                android:id="@+id/section_shoutcast"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_stream_id" />
+                <EditText android:id="@+id/edit_stream_id" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLines="1" android:textColor="@color/white" />
+            </LinearLayout>
+
+            <!-- Bahagian Icecast sahaja -->
+            <LinearLayout
+                android:id="@+id/section_icecast"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_mount" />
+                <EditText android:id="@+id/edit_mount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" android:textColor="@color/white" />
+
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_username" />
+                <EditText android:id="@+id/edit_username" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" android:textColor="@color/white" />
+            </LinearLayout>
+
+            <!-- Bahagian sepunya: pengesahan, audio, stesen -->
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_password" />
+            <EditText android:id="@+id/edit_password" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLines="1" android:textColor="@color/white" />
+
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_admin_password" />
+            <EditText android:id="@+id/edit_admin_password" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLines="1" android:textColor="@color/white" />
+            <TextView style="@style/Widget_BRDJ_Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/admin_password_hint" />
+
+            <CheckBox android:id="@+id/edit_takeover" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/label_takeover" android:textColor="@color/white" />
+            <TextView style="@style/Widget_BRDJ_Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/takeover_hint" />
+
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_bitrate" />
+            <EditText android:id="@+id/edit_bitrate" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLines="1" android:textColor="@color/white" />
+
+            <TextView style="@style/Widget_BRDJ_Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/label_station" />
+            <EditText android:id="@+id/edit_station" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" android:textColor="@color/white" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cancel"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/btn_cancel" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/btn_save" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

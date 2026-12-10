@@ -1,0 +1,1 @@
+package androidx.activity.result; public class ActivityResult{ public android.content.Intent getData(){return null;} public int getResultCode(){return 0;} }

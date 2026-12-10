@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+<ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/Widget_BRDJ_PageTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mixer_title" />
+
+        <TextView
+            style="@style/Widget_BRDJ_Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/sub_mixer" />
+
+        <!-- Siaran: hantar campuran mixer ke pelayan aktif -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_hero"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget_BRDJ_SectionTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/section_broadcast" />
+
+                <TextView
+                    android:id="@+id/mix_live_status"
+                    style="@style/Widget_BRDJ_Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OFFLINE" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/mix_live_stats"
+                style="@style/Widget_BRDJ_Value"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/mix_live_message"
+                style="@style/Widget_BRDJ_Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_mix_go_live"
+                    style="@style/Widget_BRDJ_Button_Live"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false"
+                    android:text="@string/btn_go_live" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_mix_stop_live"
+                    style="@style/Widget_BRDJ_Button_Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:enabled="false"
+                    android:text="@string/btn_stop_live"
+                    app:strokeColor="@color/red_live" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Enjin audio -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/Widget_BRDJ_SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_engine" />
+
+            <TextView
+                android:id="@+id/engine_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/engine_toggle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:enabled="false"
+                android:text="@string/btn_start_engine" />
+        </LinearLayout>
+
+        <!-- Tab dalaman mixer -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_segment"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/seg_music"
+                style="@style/Widget_BRDJ_SegmentItem"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="@string/seg_music" />
+
+            <TextView
+                android:id="@+id/seg_request"
+                style="@style/Widget_BRDJ_SegmentItem"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="@string/seg_request" />
+
+            <TextView
+                android:id="@+id/seg_mic"
+                style="@style/Widget_BRDJ_SegmentItem"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="@string/seg_mic" />
+
+            <TextView
+                android:id="@+id/seg_master"
+                style="@style/Widget_BRDJ_SegmentItem"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="@string/seg_master" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/section_music"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <!-- Saluran muzik -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/Widget_BRDJ_SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/music_channel" />
+
+            <TextView
+                android:id="@+id/music_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/music_artist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/music_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/purple"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_music_volume" />
+                <TextView android:id="@+id/music_volume_value" style="@style/Widget_BRDJ_Value" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <SeekBar
+            style="@style/Widget_BRDJ_SeekBar"
+                android:id="@+id/music_volume_seek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:progress="80"
+                android:progressTint="@color/purple"
+                android:thumbTint="@color/purple" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_music_level" />
+            </LinearLayout>
+            <ProgressBar
+                android:id="@+id/music_meter"
+                style="@style/Widget_BRDJ_Meter"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/purple"
+                android:progressBackgroundTint="@color/bg_dark" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/music_prev"
+                    style="@style/Widget_BRDJ_Button_Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false"
+                    android:text="@string/btn_prev"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/music_play"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1.2"
+                    android:enabled="false"
+                    android:text="@string/btn_play"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/music_next"
+                    style="@style/Widget_BRDJ_Button_Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false"
+                    android:text="@string/btn_next"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/music_mute"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:enabled="false"
+                android:text="@string/btn_mute" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/music_pick_songs"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_pick_songs" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/music_repeat"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_repeat_on" />
+        </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/section_request"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- AutoDJ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_panel"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    style="@style/Widget_BRDJ_SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/autodj_title" />
+
+                <TextView
+                    style="@style/Widget_BRDJ_Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/autodj_hint" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_autodj"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/autodj_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_autodj_shuffle"
+                        style="@style/Widget_BRDJ_Button_Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/autodj_shuffle_on" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_autodj_jingle"
+                        style="@style/Widget_BRDJ_Button_Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/autodj_jingle_off" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_autodj_crossfade"
+                        style="@style/Widget_BRDJ_Button_Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/autodj_crossfade_off" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_autodj_battery"
+                        style="@style/Widget_BRDJ_Button_Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/autodj_battery_restricted" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_autodj_requests"
+                    style="@style/Widget_BRDJ_Button_Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/autodj_requests_off" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_autodj_stop"
+                    style="@style/Widget_BRDJ_Button_Live"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/autodj_stop"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+        <!-- Pemilih lagu (request pendengar) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/Widget_BRDJ_SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lib_picker_title" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/picker_chips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <EditText
+                android:id="@+id/picker_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_tile"
+                android:hint="@string/lib_picker_hint"
+                android:inputType="text"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/text_muted" />
+
+            <TextView
+                android:id="@+id/picker_empty"
+                style="@style/Widget_BRDJ_Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/lib_picker_empty"
+                android:visibility="gone" />
+
+            <ListView
+                android:id="@+id/picker_list"
+                android:layout_width="match_parent"
+                android:layout_height="360dp"
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:divider="@null"
+                android:dividerHeight="8dp"
+                android:nestedScrollingEnabled="true"
+                android:scrollbars="vertical" />
+
+            <TextView
+                style="@style/Widget_BRDJ_Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/lib_picker_note" />
+        </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/section_mic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <!-- Saluran mikrofon -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/Widget_BRDJ_SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mic_channel" />
+
+            <TextView
+                android:id="@+id/mic_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mic_toggle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:enabled="false"
+                android:text="@string/btn_mic_off" />
+
+            <TextView
+                android:id="@+id/mic_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/mic_permission_needed"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_mic_grant"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/grant_permission"
+                android:visibility="gone" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_mic_volume" />
+                <TextView android:id="@+id/mic_volume_value" style="@style/Widget_BRDJ_Value" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <SeekBar
+            style="@style/Widget_BRDJ_SeekBar"
+                android:id="@+id/mic_volume_seek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:progress="80"
+                android:progressTint="@color/purple"
+                android:thumbTint="@color/purple" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_mic_level" />
+            </LinearLayout>
+            <ProgressBar
+                android:id="@+id/mic_meter"
+                style="@style/Widget_BRDJ_Meter"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/purple"
+                android:progressBackgroundTint="@color/bg_dark" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mic_mute"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:enabled="false"
+                android:text="@string/btn_mute" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mic_gate_toggle"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_gate_on" />
+        </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/section_master"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <!-- Master output -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/Widget_BRDJ_SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/master_channel" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_master_volume" />
+                <TextView android:id="@+id/master_volume_value" style="@style/Widget_BRDJ_Value" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <SeekBar
+            style="@style/Widget_BRDJ_SeekBar"
+                android:id="@+id/master_volume_seek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:progress="90"
+                android:progressTint="@color/purple"
+                android:thumbTint="@color/purple" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView style="@style/Widget_BRDJ_Label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_output_level" />
+            </LinearLayout>
+            <ProgressBar
+                android:id="@+id/output_meter"
+                style="@style/Widget_BRDJ_Meter"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/red_live"
+                android:progressBackgroundTint="@color/bg_dark" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/master_mute"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:enabled="false"
+                android:text="@string/btn_mute" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/monitor_toggle"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_monitor_on" />
+
+            <TextView
+                android:id="@+id/monitor_note"
+                style="@style/Widget_BRDJ_Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/monitor_auto_note"
+                android:visibility="gone" />
+        </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
+
+    <include layout="@layout/view_bottom_nav" />
+</LinearLayout>

@@ -1,0 +1,4 @@
+package android.media; public class AudioTrack{ public static final int MODE_STREAM=1, STATE_INITIALIZED=1, WRITE_BLOCKING=0;
+ public static int getMinBufferSize(int r,int c,int e){return 1;}
+ public static class Builder{ public Builder setAudioAttributes(AudioAttributes a){return this;} public Builder setAudioFormat(AudioFormat f){return this;} public Builder setBufferSizeInBytes(int b){return this;} public Builder setTransferMode(int m){return this;} public AudioTrack build(){return new AudioTrack();} }
+ public int getState(){return 1;} public void release(){} public void play(){} public void stop(){} public void flush(){} public int write(short[] d,int o,int n,int mode){return n;} public int setVolume(float v){return 0;} }

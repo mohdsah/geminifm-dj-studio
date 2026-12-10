@@ -1,0 +1,4 @@
+package android.media; public class MediaPlayer{
+ public interface OnPreparedListener{ void onPrepared(MediaPlayer mp);} public interface OnCompletionListener{ void onCompletion(MediaPlayer mp);} public interface OnErrorListener{ boolean onError(MediaPlayer mp,int what,int extra);}
+ public void setDataSource(android.content.Context c, android.net.Uri u) throws java.io.IOException{} public void setAudioAttributes(AudioAttributes a){} public void setOnPreparedListener(OnPreparedListener l){} public void setOnCompletionListener(OnCompletionListener l){} public void setOnErrorListener(OnErrorListener l){}
+ public void prepareAsync(){} public void start(){} public void pause(){} public void stop(){} public void reset(){} public void release(){} public void seekTo(int p){} public int getCurrentPosition(){return 0;} public int getDuration(){return 0;} public boolean isPlaying(){return false;} }

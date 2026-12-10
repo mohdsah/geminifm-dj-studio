@@ -1,0 +1,4 @@
+package androidx.drawerlayout.widget; public class DrawerLayout extends android.view.ViewGroup{
+ public interface DrawerListener{ void onDrawerSlide(android.view.View v,float s); void onDrawerOpened(android.view.View v); void onDrawerClosed(android.view.View v); void onDrawerStateChanged(int s); }
+ public static class SimpleDrawerListener implements DrawerListener{ public void onDrawerSlide(android.view.View v,float s){} public void onDrawerOpened(android.view.View v){} public void onDrawerClosed(android.view.View v){} public void onDrawerStateChanged(int s){} }
+ public void addDrawerListener(DrawerListener l){} public void openDrawer(int g){} public void closeDrawer(int g){} public void closeDrawer(int g, boolean a){} }

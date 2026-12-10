@@ -1,0 +1,2 @@
+package android.net.wifi; public class WifiManager{ public static final int WIFI_MODE_FULL_HIGH_PERF=3;
+ public WifiLock createWifiLock(int m,String t){return null;} public static class WifiLock{ public void setReferenceCounted(boolean b){} public boolean isHeld(){return false;} public void acquire(){} public void release(){} } }

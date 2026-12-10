@@ -1,0 +1,1 @@
+package android.provider; public class Settings{ public static final String ACTION_APP_NOTIFICATION_SETTINGS="x", EXTRA_APP_PACKAGE="y"; }

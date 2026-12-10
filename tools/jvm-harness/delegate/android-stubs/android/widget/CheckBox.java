@@ -1,0 +1,1 @@
+package android.widget; public class CheckBox extends CompoundButton{ public boolean isChecked(){return false;} }

@@ -1,0 +1,1 @@
+package android.view; public class Window{ public View getDecorView(){return null;} public void setStatusBarColor(int c){} public void setNavigationBarColor(int c){} public void setNavigationBarContrastEnforced(boolean b){} }

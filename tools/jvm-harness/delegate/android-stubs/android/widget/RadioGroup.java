@@ -1,0 +1,2 @@
+package android.widget; public class RadioGroup extends android.view.View{
+ public interface OnCheckedChangeListener{ void onCheckedChanged(RadioGroup g,int id);} public void setOnCheckedChangeListener(OnCheckedChangeListener l){} public void check(int id){} public int getCheckedRadioButtonId(){return 0;} }

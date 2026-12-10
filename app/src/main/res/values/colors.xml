@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet premium gelap. Nama lama dikekalkan supaya semua rujukan sedia ada kekal sah. -->
+    <color name="bg_dark">#0A0812</color>
+    <color name="panel_dark">#16122A</color>
+    <color name="purple">#8B5CF6</color>
+    <color name="red_live">#FF3D5E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_muted">#A9A2C4</color>
+    <color name="badge_offline_bg">#1FA9A2C4</color>
+    <color name="badge_live_bg">#26FF3D5E</color>
+
+    <color name="bg_top">#17102B</color>
+    <color name="surface_raised">#1D1833</color>
+    <color name="stroke">#2E2750</color>
+    <color name="accent_violet_light">#A78BFA</color>
+    <color name="warning">#FBBF24</color>
+    <color name="text_primary">#F7F5FF</color>
+    <color name="text_tertiary">#756F8F</color>
+    <color name="meter_track">#261F3D</color>
+    <color name="disabled_fill">#241E38</color>
+    <color name="badge_warn_bg">#26FBBF24</color>
+    <color name="stroke_strong">#4A3F7D</color>
+    <color name="ripple_light">#33FFFFFF</color>
+</resources>

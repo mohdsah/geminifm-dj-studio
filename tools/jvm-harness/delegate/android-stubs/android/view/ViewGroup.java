@@ -1,0 +1,1 @@
+package android.view; public class ViewGroup extends View{ public void addView(View v){} public void removeAllViews(){} public ViewParent getParent(){return null;} public static class LayoutParams{} }

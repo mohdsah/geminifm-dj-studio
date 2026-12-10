@@ -1,0 +1,5 @@
+package androidx.appcompat.app; public class AlertDialog{ public static class Builder{ public Builder(android.content.Context c){}
+ public Builder setTitle(int t){return this;} public Builder setTitle(CharSequence t){return this;} public Builder setMessage(int t){return this;} public Builder setMessage(CharSequence t){return this;}
+ public Builder setView(android.view.View v){return this;} public Builder setItems(CharSequence[] i, android.content.DialogInterface.OnClickListener l){return this;}
+ public Builder setPositiveButton(int t, android.content.DialogInterface.OnClickListener l){return this;} public Builder setNegativeButton(int t, android.content.DialogInterface.OnClickListener l){return this;} public Builder setNeutralButton(int t, android.content.DialogInterface.OnClickListener l){return this;}
+ public AlertDialog show(){return null;} } }

@@ -1,0 +1,2 @@
+package android.widget; public class ArrayAdapter<T> extends BaseAdapter{ public ArrayAdapter(android.content.Context c,int r,int t,java.util.List<T> l){} public int getCount(){return 0;} public Object getItem(int p){return null;} public long getItemId(int p){return 0;} public android.view.View getView(int p, android.view.View c, android.view.ViewGroup g){return null;}
+ public void clear(){} public void addAll(java.util.Collection<? extends T> c){} public T getItem(int p, boolean b){return null;} public void notifyDataSetChanged(){} }

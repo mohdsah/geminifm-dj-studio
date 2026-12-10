@@ -1,0 +1,1 @@
+package androidx.core.view; public final class GravityCompat{ public static final int START=8388611; }

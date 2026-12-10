@@ -1,0 +1,1 @@
+package android.widget; public class ListView extends AdapterView<Adapter>{ public void setAdapter(Adapter a){} }

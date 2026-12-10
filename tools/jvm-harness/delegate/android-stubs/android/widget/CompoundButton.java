@@ -1,0 +1,2 @@
+package android.widget; public class CompoundButton extends TextView{
+ public interface OnCheckedChangeListener{ void onCheckedChanged(CompoundButton b,boolean c);} public void setOnCheckedChangeListener(OnCheckedChangeListener l){} public void setChecked(boolean c){} public boolean isChecked(){return false;} }

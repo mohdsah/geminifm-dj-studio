@@ -1,0 +1,1 @@
+package android.app; public class NotificationChannel{ public static final int x=0; public NotificationChannel(String id,CharSequence n,int imp){} public void setShowBadge(boolean b){} }
