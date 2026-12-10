@@ -85,10 +85,33 @@ public final class RequestSettings {
             return "";
         }
         try {
-            return CredentialCipher.decrypt(enc);
+            String plain = CredentialCipher.decrypt(enc);
+            if (!plain.startsWith("sb:")) {
+                return plain;
+            }
+            // Sesi Supabase: sb:<refresh>|<access>|<tamatMs>. Perbaharui jika hampir tamat (panggil di thread latar).
+            String[] p = plain.substring(3).split("\\|");
+            if (p.length < 3) {
+                return "";
+            }
+            long exp = 0;
+            try { exp = Long.parseLong(p[2]); } catch (NumberFormatException ignored) { }
+            if (System.currentTimeMillis() > exp - 60_000L) {
+                String[] n = RequestApi.refreshSupabase(p[0]);
+                if (n != null) {
+                    prefs.edit().putString(K_SESSION, CredentialCipher.encrypt("sb:" + n[1] + "|" + n[0] + "|" + n[2])).apply();
+                    return n[0];
+                }
+            }
+            return p[1];
         } catch (GeneralSecurityException | IOException | RuntimeException e) {
             return "";
         }
+    }
+
+    /** Ada sesi tersimpan? (tanpa rangkaian; selamat di thread UI) */
+    public boolean hasDjSession() {
+        return !prefs.getString(K_SESSION, "").isEmpty();
     }
 
     public String djName() {

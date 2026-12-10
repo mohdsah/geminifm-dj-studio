@@ -98,7 +98,7 @@ public class ListenerRequestActivity extends AppCompatActivity {
     }
 
     private boolean djLoggedIn() {
-        return !settings.djSession().isEmpty();
+        return settings.hasDjSession();
     }
 
     private void refreshDj() {

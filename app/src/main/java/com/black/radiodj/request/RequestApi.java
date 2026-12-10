@@ -76,6 +76,32 @@ public final class RequestApi {
      * @return {sesi, nama, tag}; lontar IOException dengan mesej boleh dipaparkan.
      */
     public String[] login(String email, String password) throws IOException {
+        // 1) Akaun tunggal Supabase.
+        try {
+            JSONObject sb = supabase("/auth/v1/token?grant_type=password",
+                    new JSONObject().put("email", email).put("password", password));
+            if (sb.optInt("_code") == 200 && sb.has("access_token")) {
+                String access = sb.getString("access_token");
+                JSONObject me = request2("GET", "/auth/me", null, access);
+                JSONObject u = me.optJSONObject("user");
+                if (u == null) {
+                    throw new IOException("Jawapan log masuk tidak sah");
+                }
+                if (!u.optBoolean("dj", false) && !u.optBoolean("admin", false)) {
+                    throw new IOException("Akaun ini bukan DJ. Minta admin lantik anda sebagai DJ.");
+                }
+                long exp = System.currentTimeMillis() + sb.optLong("expires_in", 3600) * 1000L;
+                String sess = "sb:" + sb.optString("refresh_token") + "|" + access + "|" + exp;
+                return new String[]{sess, u.optString("name", ""), u.optString("tag", "")};
+            }
+            if (sb.optInt("_code") == 429) {
+                throw new IOException("Terlalu banyak percubaan. Cuba lagi sebentar");
+            }
+        } catch (JSONException ignored) {
+        } catch (ApiException e) {
+            throw new IOException("Gagal mengesahkan akaun (" + e.code + ")");
+        }
+        // 2) Akaun lama di Worker.
         try {
             JSONObject res = request("POST", "/auth/login",
                     new JSONObject().put("email", email).put("password", password), READ_TIMEOUT_MS);
@@ -98,6 +124,92 @@ public final class RequestApi {
             throw e;
         } catch (JSONException e) {
             throw new IOException("Permintaan tidak sah: " + e.getMessage());
+        }
+    }
+
+    private static final String SB_URL = "https://gvwxmwhlxfnkgsmkcxmx.supabase.co";
+    private static final String SB_KEY = "sb_publishable_DgxzsJAnBoB_E-aWcbn64g_L_5I7ViE";
+
+    /** Panggilan Supabase Auth; pulangkan JSON dengan medan _code. */
+    static JSONObject supabase(String path, JSONObject body) throws IOException {
+        HttpURLConnection conn = (HttpURLConnection) new URL(SB_URL + path).openConnection();
+        try {
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            conn.setRequestProperty("apikey", SB_KEY);
+            conn.setRequestProperty("Authorization", "Bearer " + SB_KEY);
+            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(READ_TIMEOUT_MS);
+            conn.setDoOutput(true);
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(body.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            int code = conn.getResponseCode();
+            InputStream in = code >= 200 && code < 300 ? conn.getInputStream() : conn.getErrorStream();
+            StringBuilder sb = new StringBuilder();
+            if (in != null) {
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        sb.append(line);
+                    }
+                }
+            }
+            JSONObject j;
+            try {
+                j = sb.length() == 0 ? new JSONObject() : new JSONObject(sb.toString());
+                j.put("_code", code);
+            } catch (JSONException e) {
+                j = new JSONObject();
+                try { j.put("_code", code); } catch (JSONException ignored) { }
+            }
+            return j;
+        } finally {
+            conn.disconnect();
+        }
+    }
+
+    /** Tukar refresh token Supabase kepada {access, refreshBaharu, tamatMs}; null jika gagal. */
+    public static String[] refreshSupabase(String refresh) {
+        try {
+            JSONObject r = supabase("/auth/v1/token?grant_type=refresh_token", new JSONObject().put("refresh_token", refresh));
+            if (r.optInt("_code") == 200 && r.has("access_token")) {
+                long exp = System.currentTimeMillis() + r.optLong("expires_in", 3600) * 1000L;
+                return new String[]{r.getString("access_token"), r.optString("refresh_token", refresh), String.valueOf(exp)};
+            }
+        } catch (IOException | JSONException ignored) {
+        }
+        return null;
+    }
+
+    private JSONObject request2(String method, String path, JSONObject body, String bearer) throws IOException, ApiException {
+        HttpURLConnection conn = (HttpURLConnection) new URL(baseUrl + path).openConnection();
+        try {
+            conn.setRequestMethod(method);
+            conn.setRequestProperty("Authorization", "Bearer " + bearer);
+            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(READ_TIMEOUT_MS);
+            int code = conn.getResponseCode();
+            InputStream in = code >= 200 && code < 300 ? conn.getInputStream() : conn.getErrorStream();
+            StringBuilder sb = new StringBuilder();
+            if (in != null) {
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        sb.append(line);
+                    }
+                }
+            }
+            if (code != 200) {
+                throw new ApiException(code, "HTTP " + code);
+            }
+            try {
+                return new JSONObject(sb.toString());
+            } catch (JSONException e) {
+                throw new IOException("Jawapan tidak sah");
+            }
+        } finally {
+            conn.disconnect();
         }
     }
 
