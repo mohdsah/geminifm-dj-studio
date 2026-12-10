@@ -110,6 +110,9 @@ public class MainActivity extends AppCompatActivity {
         serverManager = new ServerManager(this);
         setupListeners();
 
+        // Semak kemas kini daripada GitHub sekali bila app dibuka (senyap jika tiada versi baharu).
+        if (savedInstanceState == null) new UpdateChecker(this).checkOnStartup(null);
+
         // Pelancaran pertama: minta izin notifikasi supaya kawalan siaran muncul semasa skrin dikunci.
         if (savedInstanceState == null && !NotificationAccess.isGranted(this)) {
             requestNotifications();

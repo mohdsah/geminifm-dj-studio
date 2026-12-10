@@ -34,16 +34,31 @@ jobs:
           fi
       - name: Bina APK
         run: |
-          gradle $TASK --no-daemon
+          VC=$((100 + ${{ github.run_number }}))
+          VN="1.5.${{ github.run_number }}"
+          echo "VC=$VC" >> $GITHUB_ENV
+          echo "VN=$VN" >> $GITHUB_ENV
+          gradle $TASK --no-daemon -Pvc=$VC -Pvn=$VN
           mkdir -p dist
-          cp app/build/outputs/apk/$OUT/*.apk "dist/DJStudio-b${{ github.run_number }}-$OUT.apk"
-          cp "dist/DJStudio-b${{ github.run_number }}-$OUT.apk" dist/GeMiniFm-DJ-Studio.apk
+          cp app/build/outputs/apk/$OUT/*.apk "dist/DJStudio-v$VN-$OUT.apk"
+          cp "dist/DJStudio-v$VN-$OUT.apk" dist/GeMiniFm-DJ-Studio.apk
+      - name: Fail kemas kini automatik (version.json)
+        if: env.OUT == 'release'
+        run: |
+          SHA=$(sha256sum dist/GeMiniFm-DJ-Studio.apk | cut -d' ' -f1)
+          MSG=$(git log -1 --pretty=%s | sed 's/"/\\"/g')
+          printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apkUrl": "https://github.com/${{ github.repository }}/releases/download/v%s/GeMiniFm-DJ-Studio.apk",\n  "sha256": "%s",\n  "changelog": "%s"\n}\n' "$VC" "$VN" "$VN" "$SHA" "$MSG" > dist/version.json
+          cat dist/version.json
       - uses: actions/upload-artifact@v4
         with:
-          name: DJStudio-APK-b${{ github.run_number }}
-          path: dist/*.apk
+          name: DJStudio-APK-v${{ env.VN }}
+          path: dist/*
       - name: Terbit ke GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "b${{ github.run_number }}" dist/*.apk --title "DJ Studio build ${{ github.run_number }}" --notes "Dibina oleh GitHub Actions ($OUT)" --latest
+          if [ "$OUT" = "release" ]; then
+            gh release create "v$VN" dist/* --title "DJ Studio v$VN" --notes "Dibina automatik (ditandatangani). Kemas kini automatik untuk DJ." --latest
+          else
+            gh release create "v$VN-debug" dist/*.apk --title "DJ Studio v$VN (debug)" --notes "Debug, tidak ditandatangani tetap." --prerelease
+          fi
