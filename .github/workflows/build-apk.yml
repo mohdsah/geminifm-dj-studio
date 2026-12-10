@@ -38,7 +38,7 @@ jobs:
           VN="1.5.${{ github.run_number }}"
           echo "VC=$VC" >> $GITHUB_ENV
           echo "VN=$VN" >> $GITHUB_ENV
-          gradle $TASK --no-daemon -Pvc=$VC -Pvn=$VN
+          gradle $TASK --no-daemon -Pvc=$VC -Pvn=$VN --stacktrace
           mkdir -p dist
           cp app/build/outputs/apk/$OUT/*.apk "dist/DJStudio-v$VN-$OUT.apk"
           cp "dist/DJStudio-v$VN-$OUT.apk" dist/GeMiniFm-DJ-Studio.apk

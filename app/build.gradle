@@ -10,14 +10,14 @@ android {
         applicationId 'com.black.radiodj'
         minSdk 26
         targetSdk 35
-        versionCode (project.findProperty('vc') ?: '5').toInteger()
-        versionName (project.findProperty('vn') ?: '1.4.0')
+        versionCode Integer.parseInt((project.findProperty('vc') ?: '5').toString())
+        versionName (project.findProperty('vn') ?: '1.4.0').toString()
     }
 
     signingConfigs {
         release {
             def ksFile = System.getenv('KEYSTORE_FILE')
-            if (ksFile) {
+            if (ksFile && System.getenv('KEYSTORE_PW') && System.getenv('KEY_ALIAS')) {
                 storeFile file(ksFile)
                 storePassword System.getenv('KEYSTORE_PW')
                 keyAlias System.getenv('KEY_ALIAS')
@@ -28,7 +28,7 @@ android {
 
     buildTypes {
         release {
-            if (System.getenv('KEYSTORE_FILE')) {
+            if (System.getenv('KEYSTORE_FILE') && System.getenv('KEYSTORE_PW') && System.getenv('KEY_ALIAS')) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled false
