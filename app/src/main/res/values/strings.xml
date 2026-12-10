@@ -380,4 +380,5 @@
     <string name="exit_yes">Keluar</string>
     <string name="exit_no">Batal</string>
     <string name="req_notif_new_channel">Request baru (bunyi)</string>
+    <string name="check_update">Semak versi / kemas kini (v%1$s)</string>
 </resources>

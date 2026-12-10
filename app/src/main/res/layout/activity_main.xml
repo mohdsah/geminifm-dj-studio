@@ -498,11 +498,19 @@
             </LinearLayout>
             </LinearLayout>
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_exit"
+                android:id="@+id/btn_check_update"
                 style="@style/Widget_BRDJ_Button_Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:text="@string/check_update" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_exit"
+                style="@style/Widget_BRDJ_Button_Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:layout_marginBottom="16dp"
                 android:text="@string/exit_button" />
         </LinearLayout>

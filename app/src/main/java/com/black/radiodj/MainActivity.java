@@ -109,6 +109,11 @@ public class MainActivity extends AppCompatActivity {
         bindViews();
         serverManager = new ServerManager(this);
         setupListeners();
+        android.widget.Button upd = findViewById(R.id.btn_check_update);
+        String ver = "?";
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
+        upd.setText(getString(R.string.check_update, ver));
+        upd.setOnClickListener(v -> new UpdateChecker(this).check(true));
         findViewById(R.id.btn_exit).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle(R.string.exit_title)
                 .setMessage(R.string.exit_msg)
