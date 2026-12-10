@@ -12,9 +12,9 @@
             <shape android:shape="rectangle">
                 <gradient
                     android:angle="0"
-                    android:centerColor="#FBBF24"
-                    android:endColor="#FF3D5E"
-                    android:startColor="#34D399" />
+                    android:centerColor="#E9B872"
+                    android:endColor="#EE8A7C"
+                    android:startColor="#6FDDAB" />
                 <corners android:radius="6dp" />
                 <size android:height="8dp" />
             </shape>

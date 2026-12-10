@@ -374,4 +374,10 @@
     <string name="req_hist_rejected">Ditolak</string>
     <string name="req_hist_expired">Tamat tempoh</string>
     <string name="req_hist_pending">Menunggu</string>
+    <string name="exit_button">Keluar dari app</string>
+    <string name="exit_title">Keluar dari GeMiniFm DJ Studio?</string>
+    <string name="exit_msg">Siaran dan muzik yang sedang berjalan akan dihentikan.</string>
+    <string name="exit_yes">Keluar</string>
+    <string name="exit_no">Batal</string>
+    <string name="req_notif_new_channel">Request baru (bunyi)</string>
 </resources>

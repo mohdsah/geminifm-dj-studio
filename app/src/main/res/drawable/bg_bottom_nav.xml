@@ -11,8 +11,8 @@
         <shape android:shape="rectangle">
             <gradient
                 android:angle="270"
-                android:startColor="#1A1430"
-                android:endColor="#0F0B1C" />
+                android:startColor="#13221D"
+                android:endColor="#0A120F" />
             <corners android:topLeftRadius="24dp" android:topRightRadius="24dp" />
         </shape>
     </item>

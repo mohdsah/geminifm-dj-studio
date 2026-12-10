@@ -3,9 +3,9 @@
 
     <style name="Theme.GeminiFM" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/purple</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
         <item name="colorSecondary">@color/red_live</item>
-        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
         <item name="colorSurface">@color/panel_dark</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOutline">@color/stroke</item>

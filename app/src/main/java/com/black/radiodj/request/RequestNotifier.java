@@ -18,7 +18,7 @@ import com.black.radiodj.ui.request.RequestHistoryActivity;
 /** Notifikasi ringkas apabila request pendengar diterima atau ditolak. Senyap jika kebenaran tiada. */
 public final class RequestNotifier {
 
-    private static final String CHANNEL_ID = "listener_requests";
+    private static final String CHANNEL_ID = "listener_requests_v2";
 
     private RequestNotifier() {
     }
@@ -53,8 +53,14 @@ public final class RequestNotifier {
                 return;
             }
             if (Build.VERSION.SDK_INT >= 26) {
-                nm.createNotificationChannel(new NotificationChannel(CHANNEL_ID,
-                        context.getString(R.string.req_notif_channel), NotificationManager.IMPORTANCE_LOW));
+                NotificationChannel ch = new NotificationChannel(CHANNEL_ID,
+                        context.getString(R.string.req_notif_new_channel), NotificationManager.IMPORTANCE_HIGH);
+                ch.enableVibration(true);
+                ch.setSound(android.provider.Settings.System.DEFAULT_NOTIFICATION_URI,
+                        new android.media.AudioAttributes.Builder()
+                                .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+                                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+                nm.createNotificationChannel(ch);
             }
             String name = r.artist.isEmpty() ? r.title : r.title + " - " + r.artist;
             String title = context.getString(o.accepted ? R.string.req_notif_ok : R.string.req_notif_no);
@@ -67,6 +73,8 @@ public final class RequestNotifier {
                     .setContentText(name + " (" + reasonText(o.reason) + ")")
                     .setContentIntent(pi)
                     .setAutoCancel(true)
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setDefaults(NotificationCompat.DEFAULT_ALL)
                     .build());
         } catch (RuntimeException ignored) {
             // Notifikasi hanyalah tambahan; jangan ganggu pemprosesan request.

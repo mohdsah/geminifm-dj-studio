@@ -109,6 +109,15 @@ public class MainActivity extends AppCompatActivity {
         bindViews();
         serverManager = new ServerManager(this);
         setupListeners();
+        findViewById(R.id.btn_exit).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.exit_title)
+                .setMessage(R.string.exit_msg)
+                .setPositiveButton(R.string.exit_yes, (d, w) -> {
+                    stopService(new android.content.Intent(this, com.black.radiodj.service.PlayerService.class));
+                    finishAffinity();
+                })
+                .setNegativeButton(R.string.exit_no, null)
+                .show());
 
         // Semak kemas kini daripada GitHub sekali bila app dibuka (senyap jika tiada versi baharu).
         if (savedInstanceState == null) new UpdateChecker(this).checkOnStartup(null);
