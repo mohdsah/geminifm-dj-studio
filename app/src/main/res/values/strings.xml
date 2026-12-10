@@ -303,7 +303,7 @@
     <string name="label_takeover">Mod DJ: ambil alih daripada AutoDJ</string>
     <string name="takeover_hint">Hanya SHOUTcast, memerlukan password admin (pengguna admin). Apabila Start Live dan sudah ada sumber lain di pelayan, sumber itu diputuskan dahulu. AutoDJ mengalah dan menyambung semula sendiri selepas anda Stop Live. Jangan aktifkan pada profil AutoDJ. Jika dua DJ Start Live serentak, seorang akan memutuskan yang lain.</string>
     <string name="default_server_name">GEMINIFM</string>
-    <string name="default_server_host" translatable="false">151.244.239.228</string>
+    <string name="default_server_host" translatable="false">radio.geminifm.my.id</string>
     <string name="default_server_port" translatable="false">8002</string>
 
     <!-- URL fail version.json (HTTPS) untuk semakan versi di skrin pembuka. Kosong = tiada semakan. -->
